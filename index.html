@@ -3898,6 +3898,159 @@ box-shadow: 0 5px 14px rgba(0, 0, 0, 0.09);
     }
 }
 
+
+/* =========================================
+   БУРГЕР МЕНЮ И FACEBOOK ЛЕНТА
+========================================= */
+.site-quick-menu {
+    position: relative;
+    z-index: 1500;
+    width: 100%;
+    background: #111;
+    color: #fff;
+}
+.site-quick-menu-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.burger-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: 600 12px var(--font-sans);
+    letter-spacing: 1.4px;
+    cursor: pointer;
+}
+.burger-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 23px;
+}
+.burger-lines span {
+    display: block;
+    height: 2px;
+    width: 23px;
+    background: #fff;
+    transition: transform .2s ease, opacity .2s ease;
+}
+.burger-toggle[aria-expanded="true"] .burger-lines span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+.burger-toggle[aria-expanded="true"] .burger-lines span:nth-child(2) {
+    opacity: 0;
+}
+.burger-toggle[aria-expanded="true"] .burger-lines span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+.burger-panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: max(0px, calc((100% - 1200px) / 2));
+    width: min(320px, 100vw);
+    padding: 10px 0;
+    background: #111;
+    border-top: 2px solid var(--accent-color);
+    box-shadow: 0 12px 24px rgba(0,0,0,.2);
+}
+.burger-panel.is-open { display: block; }
+.burger-panel a,
+.burger-panel button {
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    text-align: left;
+    text-decoration: none;
+    font: 500 12px var(--font-sans);
+    letter-spacing: 1.2px;
+    cursor: pointer;
+}
+.burger-panel a:hover,
+.burger-panel button:hover {
+    color: #fff;
+    background: #292929;
+}
+.facebook-follow-tab {
+    position: fixed;
+    z-index: 1200;
+    right: 0;
+    top: 42%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 54px;
+    color: #fff;
+    background: #111;
+    text-decoration: none;
+    box-shadow: 0 3px 14px rgba(0,0,0,.2);
+    transition: width .2s ease, background .2s ease;
+}
+.facebook-follow-label {
+    display: block;
+    width: 54px;
+    padding: 12px 7px;
+    color: #fff;
+    background: #111;
+    font: 600 10px var(--font-sans);
+    letter-spacing: 1.5px;
+    text-align: center;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+.facebook-follow-icon {
+    display: flex;
+    width: 54px;
+    height: 54px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: #111;
+}
+.facebook-follow-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: currentColor;
+}
+.facebook-follow-tab:hover,
+.facebook-follow-tab:focus-visible {
+    background: var(--accent-color);
+    outline: none;
+}
+.facebook-follow-tab:hover .facebook-follow-label,
+.facebook-follow-tab:hover .facebook-follow-icon,
+.facebook-follow-tab:focus-visible .facebook-follow-label,
+.facebook-follow-tab:focus-visible .facebook-follow-icon {
+    background: var(--accent-color);
+}
+@media (max-width: 600px) {
+    .site-quick-menu-inner { padding: 0 1rem; }
+    .burger-panel { left: 0; }
+    .facebook-follow-tab {
+        top: auto;
+        bottom: 22%;
+        width: 46px;
+    }
+    .facebook-follow-label,
+    .facebook-follow-icon { width: 46px; }
+    .facebook-follow-label { font-size: 9px; }
+    .facebook-follow-icon { height: 46px; }
+}
+
 </style>
     <link rel="stylesheet" href="mobile-opinions-fix.css?v=20261025-4">
 </head>
@@ -3905,6 +4058,49 @@ box-shadow: 0 5px 14px rgba(0, 0, 0, 0.09);
 
 <body>
 
+    <!-- БУРГЕР МЕНЮ -->
+    <div class="site-quick-menu">
+        <div class="site-quick-menu-inner">
+            <button
+                class="burger-toggle"
+                id="burgerToggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="burgerPanel"
+                aria-label="Отвори менюто"
+            >
+                <span class="burger-lines" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span>МЕНЮ</span>
+            </button>
+        </div>
+        <div class="burger-panel" id="burgerPanel">
+            <a href="index.html">НОВИНИ</a>
+            <a href="index.html?category=%D0%9F%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0">ПОЛИТИКА</a>
+            <a href="index.html?category=%D0%A1%D0%B2%D1%8F%D1%82">СВЯТ</a>
+            <a href="index.html?category=%D0%90%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B8">АНАЛИЗИ</a>
+            <a href="index.html?category=%D0%9B%D0%B0%D0%B9%D1%84%D1%81%D1%82%D0%B0%D0%B9%D0%BB">ЛАЙФСТАЙЛ</a>
+            <button type="button" onclick="openAboutModal()">ЗА НАС</button>
+        </div>
+    </div>
+
+    <!-- FACEBOOK -->
+    <a
+        class="facebook-follow-tab"
+        href="https://www.facebook.com/spisanietobulgaria"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Последвайте СПИСАНИЕТО във Facebook"
+        title="Последвайте ни във Facebook"
+    >
+        <span class="facebook-follow-label">ПОСЛЕДВАЙТЕ НИ</span>
+        <span class="facebook-follow-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/>
+            </svg>
+        </span>
+    </a>
 
     <!-- =========================================
          TOP BAR
@@ -6570,5 +6766,36 @@ setInterval(loadSofiaWeather, 15 * 60 * 1000);
     }
 })();
 </script>
+
+<script>
+(function () {
+    const toggle = document.getElementById('burgerToggle');
+    const panel = document.getElementById('burgerPanel');
+    if (!toggle || !panel) return;
+
+    function closeMenu() {
+        panel.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+        const isOpen = panel.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    panel.querySelectorAll('a, button').forEach(function (item) {
+        item.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.site-quick-menu')) closeMenu();
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+    });
+})();
+</script>
+
 </body>
 </html>
