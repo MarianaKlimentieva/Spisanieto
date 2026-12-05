@@ -529,7 +529,7 @@
     <div id="article" style="display:none;">
 
         <div class="article-meta" id="article-meta"></div>
-        <p class="article-category-tagline" id="article-category-tagline">Книги, култура и истории за хората и идеите, които ни вдъхновяват.</p>
+        <p class="article-category-tagline" id="article-category-tagline">Изкуство, идеи и истории, които ни вдъхновяват.</p>
 
         <h1 class="article-title" id="article-title"></h1>
 
@@ -792,7 +792,9 @@ function applyArticleSeo(data) {
             name: 'СПИСАНИЕТО.',
             url: 'https://spisanieto.bg/'
         },
-        articleSection: data.category || undefined,
+        articleSection: (/книг|култур|^арт$/i.test((data.category || '').trim()))
+            ? 'АРТ'
+            : (data.category || undefined),
         inLanguage: 'bg-BG',
         mainEntityOfPage: {
             '@type': 'WebPage',
@@ -1040,11 +1042,11 @@ async function loadArticle() {
     }
 
 
-    const articleCategory = data.category || 'Новини';
-    const isArtCategory = /книг|култур/i.test(articleCategory);
+    const articleCategory = (data.category || 'Новини').trim();
+    const isArtCategory = /книг|култур|^арт$/i.test(articleCategory);
 
     document.getElementById('article-meta').textContent =
-        isArtCategory ? 'Арт' : articleCategory;
+        isArtCategory ? 'АРТ' : articleCategory;
 
     document.getElementById('article-category-tagline').style.display =
         isArtCategory ? 'block' : 'none';
