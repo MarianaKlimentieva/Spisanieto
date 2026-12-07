@@ -4811,9 +4811,31 @@ box-shadow: 0 5px 14px rgba(0, 0, 0, 0.09);
             ).get('category');
 
 
+        // Старите записи „Книги и култура“ и „Култура“ се показват
+        // под новото име на рубриката „АРТ“, без промяна в базата данни.
+        function normalizeCategory(category) {
+            const value = String(category || '').trim();
+            const lower = value.toLocaleLowerCase('bg-BG');
+
+            if (
+                lower === 'арт' ||
+                lower.includes('книг') ||
+                lower.includes('култур')
+            ) {
+                return 'АРТ';
+            }
+
+            return value || 'Новини';
+        }
+
+        function categoryMatches(newsCategory, selectedCategory) {
+            return normalizeCategory(newsCategory).toLocaleLowerCase('bg-BG') ===
+                normalizeCategory(selectedCategory).toLocaleLowerCase('bg-BG');
+        }
+
         const activeCategory =
             categoryParam
-                ? categoryParam.trim()
+                ? normalizeCategory(categoryParam)
                 : '';
 
 
@@ -5325,8 +5347,7 @@ try {
 
                                         <span class="search-result-category">
                                             ${escapeHtml(
-                                                news.category ||
-                                                'Новини'
+                                                normalizeCategory(news.category)
                                             )}
                                         </span>
 
@@ -5465,7 +5486,7 @@ async function loadHighlights() {
 
         if (activeCategory) {
             data = data.filter(news =>
-                news.category === activeCategory
+                categoryMatches(news.category, activeCategory)
             );
         }
 
@@ -5489,7 +5510,7 @@ async function loadHighlights() {
             const image = news.image_url ||
                 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=600&q=80';
 
-            const category = news.category || 'Новини';
+            const category = normalizeCategory(news.category);
 
             const articleUrl =
                 `article.html?id=${encodeURIComponent(news.id)}`;
@@ -5666,7 +5687,7 @@ async function loadLatestNews() {
                 <li class="latest-item">
 
                     <span class="latest-category">
-                        ${escapeHtml(news.category || 'Новини')}
+                        ${escapeHtml(normalizeCategory(news.category))}
                     </span>
 
                     <a
@@ -5763,7 +5784,7 @@ async function loadFocusTopics() {
                     >
 
                     <span class="focus-topic-category">
-                        ${escapeHtml(news.category || 'Новини')}
+                        ${escapeHtml(normalizeCategory(news.category))}
                     </span>
 
                     <span class="focus-topic-title">
@@ -5817,7 +5838,7 @@ async function loadHero() {
 
         if (activeCategory) {
             data = data.filter(news =>
-                news.category === activeCategory
+                categoryMatches(news.category, activeCategory)
             );
         }
 
@@ -5833,7 +5854,7 @@ async function loadHero() {
 
             if (activeCategory) {
                 data = data.filter(news =>
-                    news.category === activeCategory
+                    categoryMatches(news.category, activeCategory)
                 );
             }
 
@@ -5874,7 +5895,7 @@ async function loadHero() {
             const image = news.image_url ||
                 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=80';
 
-            const category = news.category || 'Новини';
+            const category = normalizeCategory(news.category);
 
             const articleUrl =
                 `article.html?id=${encodeURIComponent(news.id)}`;
@@ -6611,8 +6632,7 @@ async function loadCultureMetro() {
                 news.status === 'published' &&
                 news.category &&
                 (
-                    news.category.toLowerCase().includes('книг') ||
-                    news.category.toLowerCase().includes('култур')
+                    normalizeCategory(news.category) === 'АРТ'
                 )
             )
             .sort((a, b) =>
